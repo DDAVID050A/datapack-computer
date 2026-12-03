@@ -1,8 +1,8 @@
 {
   "name": "datapack-computer",
-  "displayName": "Datapack ComputER",
+  "displayName": "Datapack ComputER (Deprecated)",
   "description": "%ext.description%",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "publisher": "ddavid050a",
   "license": "MIT",
   "icon": "icon.png",

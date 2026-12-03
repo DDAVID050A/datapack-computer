@@ -1,5 +1,5 @@
 {
-  "ext.description": "Minecraft context_float_provider / context_int_provider JSON과 .mcfunction의 /compute 명령어를 계산기처럼 편집합니다.",
+  "ext.description": "지원 중단: Datapack TextER에 통합되었습니다. Minecraft context_float_provider / context_int_provider JSON과 .mcfunction의 /compute 명령어를 계산기처럼 편집합니다.",
   "cmd.openCalculator": "계산기 열기",
   "cmd.openCalculatorBeside": "옆에 계산기 열기",
   "cmd.openCalculatorWindow": "새 창에 계산기 열기",

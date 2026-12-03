@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.5
+
+- **Deprecated.** Datapack ComputER has been merged into [Datapack TextER](https://marketplace.visualstudio.com/items?itemName=ddavid050a.datapack-texter) 1.1.0, which includes the same calculator.
+  Install Datapack TextER and uninstall this extension. There will be no further updates.
+
 ## 0.9.4
 
 First public release.

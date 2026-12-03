@@ -1,5 +1,5 @@
 {
-  "ext.description": "Edit Minecraft context_float_provider / context_int_provider JSON and /compute commands in .mcfunction like a calculator.",
+  "ext.description": "Deprecated: merged into Datapack TextER. Edit Minecraft context_float_provider / context_int_provider JSON and /compute commands in .mcfunction like a calculator.",
   "cmd.openCalculator": "Open Calculator",
   "cmd.openCalculatorBeside": "Open Calculator to the Side",
   "cmd.openCalculatorWindow": "Open Calculator in New Window",

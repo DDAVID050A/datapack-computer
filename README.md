@@ -2,6 +2,11 @@
 
 **English** · [한국어](#한국어)
 
+> [!WARNING]
+> **Deprecated.** This extension has been merged into **[Datapack TextER](https://marketplace.visualstudio.com/items?itemName=ddavid050a.datapack-texter)** (1.1.0 and later),
+> which now includes the same calculator. Please install Datapack TextER and uninstall this extension.
+> Datapack ComputER will receive no further updates.
+
 A VS Code extension for editing Minecraft (Java Edition 26.3+) **`context_float_provider`** / **`context_int_provider`** JSON
 and **`/compute`** commands in `.mcfunction` files **like a calculator**: you type math, and it writes the JSON.
 
@@ -111,6 +116,11 @@ npm run package
 # Datapack ComputER (한국어)
 
 [English](#datapack-computer) · **한국어**
+
+> [!WARNING]
+> **지원 중단.** 이 확장은 **[Datapack TextER](https://marketplace.visualstudio.com/items?itemName=ddavid050a.datapack-texter)**(1.1.0 이상)에 통합되었습니다.
+> 같은 계산기가 Datapack TextER에 들어 있으니, Datapack TextER를 설치하고 이 확장은 제거해 주세요.
+> Datapack ComputER는 더 이상 업데이트되지 않습니다.
 
 Minecraft (Java Edition 26.3+) 데이터팩의 **`context_float_provider`** / **`context_int_provider`** JSON과
 `.mcfunction`의 **`/compute`** 명령어를 **계산기처럼** 편집하는 VS Code 확장입니다. 수식을 입력하면 JSON으로 써 줍니다.
