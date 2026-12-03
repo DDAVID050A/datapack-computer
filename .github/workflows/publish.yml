@@ -1,34 +1,50 @@
-# Publishes the extension to the VS Code Marketplace when a GitHub release is published.
-# Needs a repository secret VSCE_PAT (Azure DevOps Personal Access Token, scope: Marketplace › Manage).
+# Publishes the extension to the VS Code Marketplace with trusted publishing (OIDC, no stored token)
+# when a version tag such as v0.9.4 is pushed, then creates the GitHub release with the .vsix attached.
+# The Marketplace trusts this file: publisher ddavid050a → GitHub Actions, DDAVID050A/datapack-computer, publish.yml.
 name: Publish
 
 on:
-  release:
-    types: [published]
+  push:
+    tags: ['v*']
   workflow_dispatch:
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # create the GitHub release
+      id-token: write # trusted publishing: request the OIDC token for the Marketplace
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run compile
       - run: npm test
+
+      - name: Check that the tag matches package.json
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json version ${VERSION}"
+            exit 1
+          fi
+
       - name: Package
         run: npx vsce package --out datapack-computer.vsix
-      - name: Publish to the Marketplace
-        run: npx vsce publish --packagePath datapack-computer.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      - name: Attach the .vsix to the release
-        if: github.event_name == 'release'
-        run: gh release upload "${{ github.event.release.tag_name }}" datapack-computer.vsix --clobber
+
+      - name: Publish to the Marketplace (trusted publishing)
+        run: npx vsce publish --oidc --packagePath datapack-computer.vsix
+
+      - name: Create the GitHub release
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          cp datapack-computer.vsix "datapack-computer-${VERSION}.vsix"
+          gh release create "${GITHUB_REF_NAME}" "datapack-computer-${VERSION}.vsix" \
+            --title "Datapack ComputER ${VERSION}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
