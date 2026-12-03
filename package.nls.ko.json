@@ -1,0 +1,18 @@
+{
+  "ext.description": "Minecraft context_float_provider / context_int_provider JSON과 .mcfunction의 /compute 명령어를 계산기처럼 편집합니다.",
+  "cmd.openCalculator": "계산기 열기",
+  "cmd.openCalculatorBeside": "옆에 계산기 열기",
+  "cmd.openCalculatorWindow": "새 창에 계산기 열기",
+  "cmd.refresh": "Context Provider 다시 찾기",
+  "cmd.newProvider": "새 Context Provider...",
+  "view.welcome": "이 워크스페이스에서 context_float_provider / context_int_provider JSON 파일을 찾지 못했습니다.\n[새 Context Provider](command:datapackComputer.newProvider)",
+  "cfg.language.auto": "VS Code가 한국어면 한국어, 그 외에는 영어",
+  "cfg.language": "계산기, CodeLens, 호버, 메시지의 언어입니다. **Auto**는 VS Code의 표시 언어를 따릅니다 (한국어면 한국어, 그 외에는 영어).",
+  "cfg.openIn": "계산기를 여는 위치 (Ctrl+Alt+Click, Ctrl+Click, CodeLens, 편집기 제목 버튼, Ctrl+Alt+Enter, Context Providers 뷰).",
+  "cfg.openIn.0": "계산기를 따로 떠 있는 VS Code 창에 엽니다.",
+  "cfg.openIn.1": "계산기를 JSON 옆 편집기 그룹에 엽니다.",
+  "cfg.maximizeWindow": "새 창으로 열 때 계산기 창을 자동으로 최대화합니다 (Windows 전용).",
+  "cfg.namespacedTypes": "새 \"type\" 값을 minecraft: 접두사와 함께 씁니다 (예: \"minecraft:add\").",
+  "cfg.codeLens": "provider 파일과 compute 명령어 줄에 \"계산기 열기\" CodeLens를 보여 줍니다.",
+  "cfg.samples": "식에 랜덤이 있을 때 계산기가 뽑는 샘플 수."
+}

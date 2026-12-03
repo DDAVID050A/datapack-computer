@@ -1,0 +1,236 @@
+{
+  "name": "datapack-computer",
+  "displayName": "Datapack ComputER",
+  "description": "%ext.description%",
+  "version": "0.9.4",
+  "publisher": "ddavid050a",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DDAVID050A/datapack-computer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DDAVID050A/datapack-computer/issues"
+  },
+  "homepage": "https://github.com/DDAVID050A/datapack-computer#readme",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "minecraft",
+    "datapack",
+    "context_float_provider",
+    "context_int_provider",
+    "calculator",
+    "compute",
+    "mcfunction"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "workspaceContains:**/context_float_provider/**/*.json",
+    "workspaceContains:**/context_int_provider/**/*.json",
+    "workspaceContains:**/*.mcfunction",
+    "onLanguage:json",
+    "onLanguage:mcfunction"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "datapackComputer.openCalculator",
+        "title": "%cmd.openCalculator%",
+        "category": "Datapack ComputER",
+        "icon": "$(symbol-operator)"
+      },
+      {
+        "command": "datapackComputer.openCalculatorBeside",
+        "title": "%cmd.openCalculatorBeside%",
+        "category": "Datapack ComputER",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "datapackComputer.openCalculatorWindow",
+        "title": "%cmd.openCalculatorWindow%",
+        "category": "Datapack ComputER",
+        "icon": "$(multiple-windows)"
+      },
+      {
+        "command": "datapackComputer.refresh",
+        "title": "%cmd.refresh%",
+        "category": "Datapack ComputER",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "datapackComputer.newProvider",
+        "title": "%cmd.newProvider%",
+        "category": "Datapack ComputER",
+        "icon": "$(add)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "datapackComputer.openCalculator",
+          "when": "datapackComputer.isProvider || datapackComputer.onCompute",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "datapackComputer.openCalculator",
+          "when": "datapackComputer.isProvider || datapackComputer.onCompute",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "datapackComputer.openCalculator",
+          "when": "resourcePath =~ /context_(float|int)_provider[\\\\/].*\\.json$/",
+          "group": "navigation@9"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "datapackComputer.newProvider",
+          "when": "view == datapackComputer.providers",
+          "group": "navigation@1"
+        },
+        {
+          "command": "datapackComputer.refresh",
+          "when": "view == datapackComputer.providers",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "datapackComputer.openCalculator",
+          "when": "view == datapackComputer.providers && viewItem == providerFile",
+          "group": "inline"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "datapackComputer.openCalculator",
+          "when": "datapackComputer.isProvider || datapackComputer.onCompute"
+        },
+        {
+          "command": "datapackComputer.openCalculatorBeside",
+          "when": "datapackComputer.isProvider || datapackComputer.onCompute"
+        },
+        {
+          "command": "datapackComputer.openCalculatorWindow",
+          "when": "datapackComputer.isProvider || datapackComputer.onCompute"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "datapackComputer.openCalculator",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "editorTextFocus && (datapackComputer.isProvider || datapackComputer.onCompute)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "datapackComputer.providers",
+          "name": "Context Providers",
+          "icon": "$(symbol-operator)",
+          "contextualTitle": "Datapack ComputER"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "datapackComputer.providers",
+        "contents": "%view.welcome%"
+      }
+    ],
+    "configuration": {
+      "title": "Datapack ComputER",
+      "properties": {
+        "datapackComputer.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "ko"
+          ],
+          "enumItemLabels": [
+            "Auto",
+            "English",
+            "한국어"
+          ],
+          "enumDescriptions": [
+            "%cfg.language.auto%",
+            "English",
+            "한국어"
+          ],
+          "default": "auto",
+          "order": 0,
+          "markdownDescription": "%cfg.language%"
+        },
+        "datapackComputer.openIn": {
+          "type": "string",
+          "enum": [
+            "newWindow",
+            "beside"
+          ],
+          "enumDescriptions": [
+            "%cfg.openIn.0%",
+            "%cfg.openIn.1%"
+          ],
+          "default": "newWindow",
+          "description": "%cfg.openIn%"
+        },
+        "datapackComputer.maximizeWindow": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.maximizeWindow%"
+        },
+        "datapackComputer.namespacedTypes": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.namespacedTypes%"
+        },
+        "datapackComputer.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.codeLens%"
+        },
+        "datapackComputer.samples": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 50,
+          "maximum": 20000,
+          "description": "%cfg.samples%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "node ./test/core.test.js && node ./test/expr.test.js && node ./test/compute.test.js",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "ext.description": "Edit Minecraft context_float_provider / context_int_provider JSON and /compute commands in .mcfunction like a calculator.",
+  "cmd.openCalculator": "Open Calculator",
+  "cmd.openCalculatorBeside": "Open Calculator to the Side",
+  "cmd.openCalculatorWindow": "Open Calculator in New Window",
+  "cmd.refresh": "Rescan Context Providers",
+  "cmd.newProvider": "New Context Provider...",
+  "view.welcome": "No context_float_provider / context_int_provider JSON files found in this workspace.\n[New Context Provider](command:datapackComputer.newProvider)",
+  "cfg.language.auto": "Korean when VS Code is in Korean, English otherwise.",
+  "cfg.language": "Language of the calculator, CodeLens, hovers and messages. **Auto** follows VS Code's display language (Korean → 한국어, anything else → English).",
+  "cfg.openIn": "Where the calculator opens (Ctrl+Alt+Click, Ctrl+Click, CodeLens, editor title button, Ctrl+Alt+Enter, Context Providers view).",
+  "cfg.openIn.0": "Open the calculator in a separate floating VS Code window.",
+  "cfg.openIn.1": "Open the calculator in an editor group beside the JSON.",
+  "cfg.maximizeWindow": "Maximize the calculator window automatically when it opens in a new window (Windows only).",
+  "cfg.namespacedTypes": "Write new \"type\" values with the minecraft: prefix (e.g. \"minecraft:add\").",
+  "cfg.codeLens": "Show the \"Open Calculator\" CodeLens in provider files and on compute commands.",
+  "cfg.samples": "How many random samples the calculator draws when the expression contains randomness."
+}
